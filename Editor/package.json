@@ -1,8 +1,8 @@
 {
   "name": "plhub",
   "displayName": "PLHub",
-  "description": "PohLang Hub (PLHub) VS Code extension - Enterprise-grade UI framework, SDK management, and runtime integration for PohLang v0.7.0",
-  "version": "0.3.0",
+  "description": "PLHub 0.0.1 pre-alpha editor support for PohLang. The project is paused.",
+  "version": "0.0.1",
   "publisher": "pohlang",
   "license": "MIT",
   "icon": "images/PLHUB.png",
@@ -86,33 +86,33 @@
       "properties": {
         "pohlangHub.interpreterRepo": {
           "type": "string",
-          "default": "AlhaqGH/PohLang",
+          "default": "pohlang/Pohlang",
           "markdownDescription": "GitHub repo for PohLang interpreter releases (legacy key). Prefer `pohlangHub.pohlangRepo`."
         },
         "pohlangHub.sdkRepo": {
           "type": "string",
-          "default": "AlhaqGH/PLHub",
+          "default": "pohlang/pl-hub",
           "markdownDescription": "GitHub repo for PL-Hub SDK releases (legacy key). Prefer `pohlangHub.plhubRepo`."
         },
         "pohlangHub.autoUpdateSDKs": {
           "type": "boolean",
-          "default": true,
-          "markdownDescription": "Automatically fetch latest interpreter/SDK before runs (legacy key). Prefer `pohlangHub.autoUpdate`."
+          "default": false,
+          "markdownDescription": "Automatically fetch latest interpreter/SDK before runs (legacy key). Prefer `pohlangHub.autoUpdate`. Disabled by default while the project is paused."
         },
         "pohlangHub.pohlangRepo": {
           "type": "string",
-          "default": "AlhaqGH/PohLang",
+          "default": "pohlang/Pohlang",
           "description": "GitHub repository for PohLang language runtime (owner/repo format)"
         },
         "pohlangHub.plhubRepo": {
           "type": "string",
-          "default": "AlhaqGH/PLHub",
+          "default": "pohlang/pl-hub",
           "description": "GitHub repository for PL-Hub development environment (owner/repo format)"
         },
         "pohlangHub.autoUpdate": {
           "type": "boolean",
-          "default": true,
-          "description": "Automatically check for and download runtime/SDK updates"
+          "default": false,
+          "description": "Automatically check for and download runtime/SDK updates. Disabled by default while the project is paused."
         },
         "pohlangHub.updateIntervalDays": {
           "type": "number",

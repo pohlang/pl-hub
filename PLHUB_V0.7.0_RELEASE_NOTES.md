@@ -540,8 +540,8 @@ See `CONTRIBUTING.md` for guidelines.
 
 ## 📞 Support
 
-- **Documentation**: https://github.com/AlhaqGH/PLHub/docs
-- **Issues**: https://github.com/AlhaqGH/PLHub/issues
+- **Documentation**: https://github.com/pohlang/pl-hub/docs
+- **Issues**: https://github.com/pohlang/pl-hub/issues
 - **Discord**: https://discord.gg/pohlang
 - **Email**: support@pohlang.org
 

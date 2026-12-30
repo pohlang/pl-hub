@@ -211,7 +211,7 @@ PLHub v0.7.0 now matches or exceeds capabilities of React Native, Flutter, Tailw
 pip install plhub==0.7.0
 
 # From Source
-git clone https://github.com/AlhaqGH/PLHub.git
+git clone https://github.com/pohlang/pl-hub.git
 cd PLHub
 git checkout v0.7.0
 pip install -e .
@@ -227,7 +227,7 @@ plhub doctor
 
 - **Documentation**: [docs/](docs/)
 - **Examples**: [examples/](examples/)
-- **GitHub**: https://github.com/AlhaqGH/PLHub
+- **GitHub**: https://github.com/pohlang/pl-hub
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
 
 ---

@@ -1,8 +1,10 @@
 {
-  "pohlang_version": "0.6.7",
-  "source_repo": "https://github.com/pohlang/PohLang",
+  "pohlang_version": "0.6.6",
+  "source_repo": "https://github.com/pohlang/Pohlang",
   "build_profile": "release",
-  "installed_at": "2025-10-25T12:00:00.000000",
+  "installed_at": "2025-10-23T00:00:00.000000",
   "source": "official_release",
-  "release_url": "https://github.com/pohlang/PohLang/releases/tag/v0.6.7"
+  "release_url": "https://github.com/pohlang/Pohlang/releases/tag/v0.6.6",
+  "project_status": "paused-pre-alpha",
+  "note": "Last published experimental binaries. Current PohLang source is 0.0.1 pre-alpha and paused."
 }

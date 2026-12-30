@@ -4,7 +4,7 @@
 
 ```bash
 # Clone PLHub
-git clone https://github.com/AlhaqGH/PLHub
+git clone https://github.com/pohlang/pl-hub
 cd PLHub
 
 # Check environment

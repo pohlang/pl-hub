@@ -151,7 +151,7 @@ install.bat
 
 ### Method 3: Development Setup
 ```bash
-git clone https://github.com/AlhaqGH/PLHub
+git clone https://github.com/pohlang/pl-hub
 cd PLHub
 pip install -e .
 ```
@@ -267,9 +267,9 @@ plhub doctor         # Check requirements
 
 ## Support & Resources
 
-- **Issues**: https://github.com/AlhaqGH/PLHub/issues
-- **Discussions**: https://github.com/AlhaqGH/PLHub/discussions
-- **PohLang Language**: https://github.com/AlhaqGH/PohLang
+- **Issues**: https://github.com/pohlang/pl-hub/issues
+- **Discussions**: https://github.com/pohlang/pl-hub/discussions
+- **PohLang Language**: https://github.com/pohlang/Pohlang
 - **Documentation**: Full docs in `docs/` directory
 
 ## License

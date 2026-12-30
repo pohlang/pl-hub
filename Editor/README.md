@@ -7,7 +7,7 @@
 
 **The complete PohLang development environment for VS Code** - Project management, package tools, SDK updates, and full IDE integration for building PohLang applications.
 
-> **Note**: This extension requires the [PohLang Language Support extension](https://marketplace.visualstudio.com/items?itemName=pohlang.pohlang) for syntax highlighting and IntelliSense.
+> **Paused. Pre-alpha `0.0.1`.** The VS Code Marketplace listings are no longer available. Language support source: https://github.com/pohlang/pohlang-vsce
 
 ## 🎯 What's New in v0.2.3
 
@@ -152,8 +152,8 @@ main()
 ```json
 {
   // GitHub repositories for releases
-  "pohlangHub.pohlangRepo": "AlhaqGH/PohLang",
-  "pohlangHub.plhubRepo": "AlhaqGH/PLHub",
+  "pohlangHub.pohlangRepo": "pohlang/Pohlang",
+  "pohlangHub.plhubRepo": "pohlang/pl-hub",
   
   // Auto-update behavior
   "pohlangHub.autoUpdate": true,
@@ -290,11 +290,11 @@ MIT License - see [LICENSE](https://github.com/pohlang/PLHub/blob/HEAD/LICENSE) 
 
 ## 🔗 Resources
 
-- **PohLang Runtime**: [github.com/AlhaqGH/PohLang](https://github.com/AlhaqGH/PohLang)
-- **PLHub SDK**: [github.com/AlhaqGH/PLHub](https://github.com/AlhaqGH/PLHub)
-- **Documentation**: [PohLang Guide](https://github.com/AlhaqGH/PohLang/blob/main/doc/PohLang_Guide.md)
-- **Issues**: [github.com/AlhaqGH/PLHub/issues](https://github.com/AlhaqGH/PLHub/issues)
-- **Discussions**: [github.com/AlhaqGH/PLHub/discussions](https://github.com/AlhaqGH/PLHub/discussions)
+- **PohLang Runtime**: [github.com/pohlang/Pohlang](https://github.com/pohlang/Pohlang)
+- **PLHub SDK**: [github.com/pohlang/pl-hub](https://github.com/pohlang/pl-hub)
+- **Documentation**: [PohLang Guide](https://github.com/pohlang/Pohlang/blob/main/doc/PohLang_Guide.md)
+- **Issues**: [github.com/pohlang/pl-hub/issues](https://github.com/pohlang/pl-hub/issues)
+- **Discussions**: [github.com/pohlang/pl-hub/discussions](https://github.com/pohlang/pl-hub/discussions)
 
 ## 📊 Changelog
 

@@ -668,6 +668,6 @@ plhub platform build android --config release
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/AlhaqGH/PLHub/issues
+- GitHub Issues: https://github.com/pohlang/pl-hub/issues
 - Documentation: https://plhub.dev/docs
 - Discord: https://discord.gg/pohlang

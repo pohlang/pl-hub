@@ -43,6 +43,6 @@ Think of it like:
 
 ## Support
 
-- GitHub Issues: [PLHub Issues](https://github.com/AlhaqGH/PLHub/issues)
-- Core Language: [PohLang Issues](https://github.com/AlhaqGH/PohLang/issues)
-- Community: [Discussions](https://github.com/AlhaqGH/PLHub/discussions)
+- GitHub Issues: [PLHub Issues](https://github.com/pohlang/pl-hub/issues)
+- Core Language: [PohLang Issues](https://github.com/pohlang/Pohlang/issues)
+- Community: [Discussions](https://github.com/pohlang/pl-hub/discussions)

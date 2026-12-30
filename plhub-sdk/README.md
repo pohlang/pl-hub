@@ -1,5 +1,7 @@
 # PL-Hub
 
+**Paused. Pre-alpha `0.0.1`.** PLHub is companion tooling for the paused PohLang language. See https://github.com/pohlang/Pohlang/blob/main/STATUS.md.
+
 **PL-Hub (PohLang Hub) is the official development environment for the PohLang programming language.**
 
 While **PohLang** is the core language (Rust runtime, parser, VM, and language specifications), **PL-Hub** provides the complete development ecosystem around it: tooling, project management, package system, editor integration, and deployment tools.
@@ -86,7 +88,7 @@ PL-Hub is the comprehensive development platform for PohLang that provides:
 
 ```bash
 # Clone PLHub (the development environment)
-git clone https://github.com/AlhaqGH/PLHub
+git clone https://github.com/pohlang/pl-hub
 cd PLHub
 
 # Install PLHub globally (adds to PATH)
@@ -349,7 +351,7 @@ PLHub tracks runtime information in `Runtime/pohlang_metadata.json`:
 ```json
 {
   "pohlang_version": "0.5.1",
-  "source_repo": "https://github.com/AlhaqGH/PohLang",
+  "source_repo": "https://github.com/pohlang/Pohlang",
   "build_profile": "debug",
   "installed_at": "2025-10-05T12:00:00Z",
   "source": "local_build"
@@ -891,11 +893,11 @@ PL-Hub is open source. See LICENSE file for details.
 
 PL-Hub is inspired by modern development ecosystems like Flutter, Cargo, and npm, adapted for the natural-language philosophy of PohLang.
 
-**PL-Hub is under active development. Contributions, feedback, and bug reports are welcome!**
+**PL-Hub is paused and pre-alpha (`0.0.1`).** There is no active maintenance.
 
 ---
 
 For more information, visit:
 - 📚 [Developer Guide](PLHUB_DEVELOPER_GUIDE.md)
 - ⚡ [Quick Reference](PLHUB_QUICK_REFERENCE.md)
-- 🌐 [PohLang Repository](https://github.com/AlhaqGH/PohLang)
+- 🌐 [PohLang Repository](https://github.com/pohlang/Pohlang)

@@ -8,6 +8,6 @@
   "keywords": ["math", "utilities", "calculations"],
   "dependencies": {},
   "pohlang_version": ">=0.5.0",
-  "repository": "https://github.com/AlhaqGH/PLHub",
-  "bugs": "https://github.com/AlhaqGH/PLHub/issues"
+  "repository": "https://github.com/pohlang/pl-hub",
+  "bugs": "https://github.com/pohlang/pl-hub/issues"
 }

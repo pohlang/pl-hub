@@ -1,6 +1,6 @@
 # 🎯 PLHub Automation - Quick Reference
 
-**Version**: 0.5.1  
+**Version**: 0.0.1 pre-alpha (paused)  
 **Status**: ✅ FULLY AUTOMATED
 
 ---

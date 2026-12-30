@@ -15,16 +15,16 @@ long_description = readme_file.read_text(encoding="utf-8") if readme_file.exists
 
 setup(
     name="plhub",
-    version="0.5.5",
+    version="0.0.1",
     author="PohLang Team",
     author_email="contact@pohlang.org",
-    description="PL-Hub: The comprehensive development environment for PohLang",
+    description="PL-Hub: paused pre-alpha development environment for PohLang",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/AlhaqGH/PLHub",
+    url="https://github.com/pohlang/pl-hub",
     packages=find_packages(),
     classifiers=[
-        "Development Status :: 4 - Beta",
+        "Development Status :: 2 - Pre-Alpha",
         "Intended Audience :: Developers",
         "Topic :: Software Development :: Interpreters",
         "Topic :: Software Development :: Libraries :: Application Frameworks",
@@ -38,7 +38,7 @@ setup(
     ],
     python_requires=">=3.9",
     install_requires=[
-        "pohlang>=0.1.0",  # Require PohLang core language (tracks interpreter version)
+        # The pub.dev/PyPI name "pohlang" is the old Dart transpiler, not this runtime.
     ],
     extras_require={
         "dev": [
@@ -90,9 +90,9 @@ setup(
     zip_safe=False,
     keywords="pohlang development-environment build-tools package-manager ide framework",
     project_urls={
-        "Bug Reports": "https://github.com/AlhaqGH/PLHub/issues",
-        "Source": "https://github.com/AlhaqGH/PLHub",
-        "Documentation": "https://github.com/AlhaqGH/PLHub/docs",
-        "PohLang Core": "https://github.com/AlhaqGH/PohLang",
+        "Bug Reports": "https://github.com/pohlang/pl-hub/issues",
+        "Source": "https://github.com/pohlang/pl-hub",
+        "Documentation": "https://github.com/pohlang/pl-hub/docs",
+        "PohLang Core": "https://github.com/pohlang/Pohlang",
     },
 )

@@ -162,7 +162,7 @@ class ReleaseAutomation:
 pip install --upgrade plhub
 
 # Or install from source
-git clone https://github.com/AlhaqGH/PLHub.git
+git clone https://github.com/pohlang/pl-hub.git
 cd PLHub
 pip install -e .
 ```
@@ -182,8 +182,8 @@ plhub build --release
 
 ## 🔗 Links
 
-- **GitHub**: https://github.com/AlhaqGH/PLHub
-- **Documentation**: https://github.com/AlhaqGH/PLHub/docs
+- **GitHub**: https://github.com/pohlang/pl-hub
+- **Documentation**: https://github.com/pohlang/pl-hub/docs
 - **PyPI**: https://pypi.org/project/plhub/
 
 ## 🙏 Thank You
@@ -375,7 +375,7 @@ For detailed changes, see [CHANGELOG.md](CHANGELOG.md)
         sdk_zip = self.root / f"plhub-sdk-{version}.zip"
         sdk_zip_exists = sdk_zip.exists()
         
-        url = f"https://github.com/AlhaqGH/PLHub/releases/new?tag=v{version}"
+        url = f"https://github.com/pohlang/pl-hub/releases/new?tag=v{version}"
         
         if dry_run:
             print(f"  🔍 Would open: {url}")

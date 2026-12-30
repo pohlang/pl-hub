@@ -168,7 +168,7 @@ def integrate_pohlang(pohlang_repo: Path, runtime_dir: Path) -> dict:
     version, commit = read_pohlang_version(pohlang_repo)
     metadata = {
         'pohlang_version': version,
-        'source_repo': 'https://github.com/AlhaqGH/PohLang',
+        'source_repo': 'https://github.com/pohlang/Pohlang',
         'source_commit': commit,
         'embedded_at': datetime.datetime.now(datetime.timezone.utc).isoformat()
     }
@@ -394,7 +394,7 @@ def main():
     parser.add_argument(
         '-v', '--version',
         action='version',
-        version='PL-Hub v0.7.0 - Enterprise-grade UI Framework with Comprehensive Tooling'
+        version='PL-Hub v0.0.1 pre-alpha (paused)'
     )
     
     subparsers = parser.add_subparsers(dest='command', help='Available commands')
@@ -490,7 +490,7 @@ def main():
 
     # Update-runtime command
     up_parser = subparsers.add_parser('update-runtime', help='Fetch PohLang SDK runtime and install into PL-Hub/bin')
-    up_parser.add_argument('--version', default='latest', help="PohLang version to fetch (e.g., 0.5.0) or 'latest'")
+    up_parser.add_argument('--version', default='latest', help="PohLang version to fetch (e.g., 0.6.6) or 'latest'")
     up_parser.add_argument('--validate', action='store_true', help='Validate SHA256 checksum if available (informational)')
     up_parser.add_argument('--zip-url', default=None, help='Override: direct URL to PohLang SDK zip')
     up_parser.add_argument('--sha256', default=None, help='Expected SHA256 of the SDK zip (optional; fail if mismatch)')
@@ -689,7 +689,7 @@ def run_program(args):
         if not pohlangc:
             UI.error("PohLang Rust runtime not found!")
             UI.tip("Make sure PohLang is installed:")
-            UI.tip("  1. Install from: https://github.com/AlhaqGH/PohLang")
+            UI.tip("  1. Install from: https://github.com/pohlang/Pohlang")
             UI.tip("  2. Or run: plhub sync-runtime-local")
             UI.tip("  3. Runtime should be at: Runtime/bin/pohlang(.exe)")
             return 1
@@ -731,7 +731,7 @@ def create_project(args):
         return 1
     
     print(f"Creating PohLang project '{project_name}' with template '{template}'...")
-    print(f"Using PLHub v0.5.1 automated project structure...")
+    print("Using PLHub v0.0.1 pre-alpha automated project structure...")
     
     # Create project structure using automation
     try:
@@ -1388,12 +1388,15 @@ def _detect_os_key() -> str:
 
 
 def update_runtime_command(args) -> int:
-    """Download PohLang SDK zip and install OS-specific runtime binary into PL-Hub/bin.
+    """Download a published PohLang SDK archive and install the runtime binary.
 
-    Also updates Runtime/pohlang_metadata.json with version and provenance.
+    Understands the current GitHub release layout:
+    pohlang-sdk-<tag>-<platform>.tar.gz or .zip, with the binary at bin/pohlang(.exe).
+    Also accepts the older zip layouts.
     """
     import io
     import zipfile
+    import tarfile
     import hashlib
     from urllib.request import urlopen, Request
 
@@ -1413,43 +1416,62 @@ def update_runtime_command(args) -> int:
         h.update(data)
         return h.hexdigest()
 
-    # Determine download URL
+    def platform_tags() -> list[str]:
+        machine = platform.machine().lower()
+        arm = machine in {'arm64', 'aarch64'}
+        if os_key == 'windows':
+            return ['windows-x64']
+        if os_key == 'macos':
+            return ['macos-arm64', 'macos-x64'] if arm else ['macos-x64', 'macos-arm64']
+        return ['linux-x64']
+
+    def normalize_tag(raw: str) -> str:
+        tag = (raw or '').strip()
+        if tag.startswith('refs/tags/'):
+            tag = tag[len('refs/tags/'):]
+        if tag and not tag.startswith('v') and tag[0].isdigit():
+            tag = 'v' + tag
+        return tag
+
     version = args.version
     zip_url = args.zip_url
-    # Prefer a local SDK zip if present: ../PohLang/pohlang-sdk.zip
+    tag = None
+
     if zip_url is None:
         local_sdk = (Path(__file__).parent.parent / 'PohLang' / 'pohlang-sdk.zip')
         if local_sdk.exists():
             zip_url = str(local_sdk)
+
     if zip_url is None:
         try:
             if version == 'latest':
-                api = 'https://api.github.com/repos/AlhaqGH/PohLang/releases/latest'
+                api = 'https://api.github.com/repos/pohlang/Pohlang/releases/latest'
             else:
-                api = f'https://api.github.com/repos/AlhaqGH/PohLang/releases/tags/sdk-v{version}'
+                requested = normalize_tag(version)
+                api = f'https://api.github.com/repos/pohlang/Pohlang/releases/tags/{requested}'
             req = Request(api, headers={'User-Agent': 'plhub-update-runtime'})
             with urlopen(req, timeout=30) as resp:
                 rel = json.loads(resp.read().decode('utf-8'))
-            if version == 'latest':
-                tag = rel.get('tag_name', '')
-                if tag.startswith('sdk-v'):
-                    version = tag.replace('sdk-v', '')
-                elif tag.startswith('pohlang-v'):
-                    version = tag.replace('pohlang-v', '')
+            tag = normalize_tag(rel.get('tag_name', '') or version)
+            version = tag[1:] if tag.startswith('v') else tag
             assets = rel.get('assets', [])
-            for a in assets:
-                n = a.get('name', '')
-                if n == f'pohlang-sdk-{version}.zip':
-                    zip_url = a.get('browser_download_url')
+            names = {a.get('name', ''): a.get('browser_download_url') for a in assets}
+            for plat in platform_tags():
+                for candidate in (
+                    f'pohlang-sdk-{tag}-{plat}.tar.gz',
+                    f'pohlang-sdk-{tag}-{plat}.zip',
+                    f'pohlang-{tag}-{plat}.tar.gz',
+                    f'pohlang-{tag}-{plat}.zip',
+                    f'pohlang-sdk-{version}.zip',
+                ):
+                    if candidate in names:
+                        zip_url = names[candidate]
+                        break
+                if zip_url:
                     break
             if zip_url is None:
-                for a in assets:
-                    n = a.get('name', '')
-                    if n.endswith('.zip'):
-                        zip_url = a.get('browser_download_url')
-                        break
-            if zip_url is None:
-                print('Error: could not determine PohLang SDK zip URL from release assets.')
+                print('Error: could not find a PohLang SDK archive in the release assets.')
+                print('Available assets:', ', '.join(sorted(names)) or '(none)')
                 return 1
         except Exception as e:
             print(f'Error fetching release info: {e}')
@@ -1457,76 +1479,84 @@ def update_runtime_command(args) -> int:
 
     if args.verbose:
         print(f'Downloading PohLang SDK {version} from {zip_url}')
-    # Fetch zip bytes from URL or local file
+
     blob = None
     try:
         if zip_url.startswith('http://') or zip_url.startswith('https://'):
             req = Request(zip_url, headers={'User-Agent': 'plhub-update-runtime'})
             with urlopen(req, timeout=60) as resp:
                 blob = resp.read()
-            # Try to infer version from filename in URL if version is 'latest'
-            if version == 'latest':
-                from urllib.parse import urlparse
-                fname = Path(urlparse(zip_url).path).name
-                if fname.startswith('pohlang-sdk-') and fname.endswith('.zip'):
-                    version = fname[len('pohlang-sdk-'):-len('.zip')]
         elif zip_url.startswith('file://'):
-            # Local file URL
             from urllib.parse import urlparse, unquote
             p = urlparse(zip_url)
             local_path = Path(unquote(p.path))
             blob = local_path.read_bytes()
-            if version == 'latest':
-                fname = local_path.name
-                if fname.startswith('pohlang-sdk-') and fname.endswith('.zip'):
-                    version = fname[len('pohlang-sdk-'):-len('.zip')]
         else:
-            # Treat as local filesystem path
             local_path = Path(zip_url)
             if not local_path.exists():
-                print(f'Error: zip file not found at {zip_url}')
+                print(f'Error: archive not found at {zip_url}')
                 return 1
             blob = local_path.read_bytes()
-            if version == 'latest':
-                fname = local_path.name
-                if fname.startswith('pohlang-sdk-') and fname.endswith('.zip'):
-                    version = fname[len('pohlang-sdk-'):-len('.zip')]
     except Exception as e:
-        print(f'Error obtaining SDK zip: {e}')
+        print(f'Error obtaining SDK archive: {e}')
         return 1
 
     sdk_sha = sha256_bytes(blob)
     if args.verbose or args.validate:
-        print(f'SDK zip SHA256: {sdk_sha}')
+        print(f'SDK archive SHA256: {sdk_sha}')
     if args.sha256:
         expected = args.sha256.strip().lower()
         if sdk_sha.lower() != expected:
             print(f'Error: SHA256 mismatch. expected={expected} actual={sdk_sha}')
             return 1
 
-    # Extract OS-specific binary from zip: pohlang-sdk-<ver>/bin/<os_key>/pohlang(.exe)
+    def find_member(names: list[str]) -> str | None:
+        normalized = [(n, n.replace('\\', '/')) for n in names]
+        preferred = []
+        fallback = []
+        for original, path in normalized:
+            if path.endswith('/' + runtime_name) or path == runtime_name:
+                if f'/bin/{os_key}/' in path or path.endswith('/bin/' + runtime_name) or path == 'bin/' + runtime_name:
+                    preferred.append(original)
+                else:
+                    fallback.append(original)
+        if preferred:
+            return preferred[0]
+        if fallback:
+            return fallback[0]
+        return None
+
     try:
-        with zipfile.ZipFile(io.BytesIO(blob)) as z:
-            names = z.namelist()
-            candidates = []
-            for n in names:
-                p = n.replace('\\', '/')
-                if f'/bin/{os_key}/' in p and p.endswith(runtime_name):
-                    candidates.append(n)
-            if not candidates:
-                print('Error: Could not find OS-specific runtime binary in SDK zip.')
-                return 1
-            member = candidates[0]
-            data = z.read(member)
+        data = None
+        bio = io.BytesIO(blob)
+        if zipfile.is_zipfile(bio):
+            bio.seek(0)
+            with zipfile.ZipFile(bio) as z:
+                member = find_member(z.namelist())
+                if member is None:
+                    print('Error: Could not find the PohLang runtime binary in the SDK zip.')
+                    return 1
+                data = z.read(member)
+        else:
+            bio.seek(0)
+            with tarfile.open(fileobj=bio, mode='r:*') as t:
+                member_name = find_member(t.getnames())
+                if member_name is None:
+                    print('Error: Could not find the PohLang runtime binary in the SDK archive.')
+                    return 1
+                extracted = t.extractfile(member_name)
+                if extracted is None:
+                    print('Error: Could not read the PohLang runtime binary from the SDK archive.')
+                    return 1
+                data = extracted.read()
     except Exception as e:
-        print(f'Error reading SDK zip: {e}')
+        print(f'Error reading SDK archive: {e}')
         return 1
 
     if args.dry_run:
         print('Dry run: downloaded and located binary (not installing).')
         return 0
 
-    # Write binary
     dst = bin_dir / runtime_name
     try:
         with open(dst, 'wb') as f:
@@ -1541,7 +1571,6 @@ def update_runtime_command(args) -> int:
         print(f'Error writing binary: {e}')
         return 1
 
-    # Update metadata
     runtime_dir = root / 'Runtime'
     runtime_dir.mkdir(parents=True, exist_ok=True)
     meta_file = runtime_dir / 'pohlang_metadata.json'
@@ -1554,12 +1583,13 @@ def update_runtime_command(args) -> int:
             metadata = {}
     metadata.update({
         'pohlang_version': version,
-        'source_repo': 'https://github.com/AlhaqGH/PohLang',
-        'source_tag': f'sdk-v{version}',
+        'source_repo': 'https://github.com/pohlang/Pohlang',
+        'source_tag': tag or version,
         'download_url': zip_url,
-        'sdk_zip_sha256': sdk_sha,
+        'sdk_archive_sha256': sdk_sha,
         'installed_binary': str(dst.relative_to(root)),
         'installed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'project_status': 'paused-pre-alpha',
     })
     try:
         with open(meta_file, 'w', encoding='utf-8') as f:
@@ -1568,7 +1598,7 @@ def update_runtime_command(args) -> int:
     except Exception as e:
         print(f'Warning: failed to write metadata: {e}')
 
-    print('✅ Runtime update complete.')
+    print('Runtime update complete.')
     return 0
 
 
@@ -1609,7 +1639,7 @@ def sync_runtime_local(args) -> int:
                 metadata = {}
         
         # Read version from Cargo.toml
-        version = '0.5.1'
+        version = '0.0.1'
         cargo_toml = pohlang_repo / 'runtime' / 'Cargo.toml'
         if cargo_toml.exists():
             try:
@@ -1623,7 +1653,7 @@ def sync_runtime_local(args) -> int:
         
         metadata.update({
             'pohlang_version': version,
-            'source_repo': 'https://github.com/AlhaqGH/PohLang',
+            'source_repo': 'https://github.com/pohlang/Pohlang',
             'build_profile': args.profile,
             'installed_binary': str(dst.relative_to(root)),
             'installed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -2000,7 +2030,7 @@ def sync_runtime_local(args) -> int:
                 metadata = {}
         
         # Read version from Cargo.toml
-        version = '0.5.1'
+        version = '0.0.1'
         cargo_toml = pohlang_repo / 'runtime' / 'Cargo.toml'
         if cargo_toml.exists():
             try:
@@ -2014,7 +2044,7 @@ def sync_runtime_local(args) -> int:
         
         metadata.update({
             'pohlang_version': version,
-            'source_repo': 'https://github.com/AlhaqGH/PohLang',
+            'source_repo': 'https://github.com/pohlang/Pohlang',
             'build_profile': args.profile,
             'installed_binary': str(dst.relative_to(root)),
             'installed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),

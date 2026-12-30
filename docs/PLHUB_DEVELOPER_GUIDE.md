@@ -227,7 +227,7 @@ Runtime metadata is stored in `Runtime/pohlang_metadata.json`:
 ```json
 {
   "pohlang_version": "0.5.0",
-  "source_repo": "https://github.com/AlhaqGH/PohLang",
+  "source_repo": "https://github.com/pohlang/Pohlang",
   "build_profile": "debug",
   "installed_binary": "Runtime/bin/pohlang.exe",
   "installed_at": "2025-10-05T12:00:00.000000Z",

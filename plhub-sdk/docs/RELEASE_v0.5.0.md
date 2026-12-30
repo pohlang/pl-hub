@@ -290,4 +290,4 @@ Thank you for using PL-Hub! This release represents a major step forward in maki
 **Version**: 0.5.0  
 **Release Date**: January 2025  
 **License**: MIT  
-**Repository**: https://github.com/AlhaqGH/PLHub
+**Repository**: https://github.com/pohlang/pl-hub

@@ -18,7 +18,7 @@ jobs:
       - name: Checkout PohLang repository
         uses: actions/checkout@v4
         with:
-          repository: AlhaqGH/PohLang
+          repository: pohlang/Pohlang
           path: PohLang
           fetch-depth: 0
 

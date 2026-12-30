@@ -256,8 +256,8 @@ jobs:
         
         ## Support
         
-        - Issues: https://github.com/AlhaqGH/PLHub/issues
-        - Discussions: https://github.com/AlhaqGH/PLHub/discussions
+        - Issues: https://github.com/pohlang/pl-hub/issues
+        - Discussions: https://github.com/pohlang/pl-hub/discussions
         SDKEOF
         
         # Create installer script

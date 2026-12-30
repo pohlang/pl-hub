@@ -601,6 +601,6 @@ We welcome contributions in all remaining areas:
 
 *PLHub - Building the future of PohLang development*
 
-**Repository**: https://github.com/AlhaqGH/PLHub
+**Repository**: https://github.com/pohlang/pl-hub
 **Website**: https://plhub.dev
 **Discord**: https://discord.gg/pohlang

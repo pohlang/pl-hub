@@ -176,7 +176,7 @@ from Modules.official.android import get_android_api
 api = get_android_api()
 
 # Open URL in browser
-api.open_url("https://github.com/AlhaqGH/PLHub")
+api.open_url("https://github.com/pohlang/pl-hub")
 
 # Share text
 api.share_text("Check out PohLang!", title="Share PohLang")
@@ -254,7 +254,7 @@ End
 Ask android show_notification with title "Hello" and message "From PohLang"
 
 # Open URL
-Ask android open_url "https://github.com/AlhaqGH/PLHub"
+Ask android open_url "https://github.com/pohlang/pl-hub"
 
 End Program
 ```

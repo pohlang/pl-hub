@@ -34,9 +34,18 @@ const stream_1 = require("stream");
 const util_1 = require("util");
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const extract = require('extract-zip');
+const child_process_1 = require("child_process");
+const execFileAsync = (0, util_1.promisify)(child_process_1.execFile);
+function archiveSuffix(name) {
+    if (name.endsWith('.tar.gz'))
+        return '.tar.gz';
+    if (name.endsWith('.tgz'))
+        return '.tgz';
+    return path.extname(name) || '.zip';
+}
 const streamPipeline = (0, util_1.promisify)(stream_1.pipeline);
-const DEFAULT_POHLANG_REPO = { owner: 'AlhaqGH', repo: 'PohLang' };
-const DEFAULT_PLHUB_REPO = { owner: 'AlhaqGH', repo: 'PLHub' };
+const DEFAULT_POHLANG_REPO = { owner: 'pohlang', repo: 'Pohlang' };
+const DEFAULT_PLHUB_REPO = { owner: 'pohlang', repo: 'pl-hub' };
 function getConfig() {
     const cfg = vscode.workspace.getConfiguration('pohlangHub');
     // Support both old and new keys
@@ -189,10 +198,15 @@ function pickAsset(info, pattern) {
         return { name: fallback.name, url: fallback.browser_download_url };
     return undefined;
 }
-async function safeExtract(zipPath, destDir) {
+async function safeExtract(archivePath, destDir) {
     const tmpDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'pohlang-extract-'));
     try {
-        await extract(zipPath, { dir: tmpDir });
+        if (archivePath.endsWith('.tar.gz') || archivePath.endsWith('.tgz')) {
+            await execFileAsync('tar', ['-xzf', archivePath, '-C', tmpDir]);
+        }
+        else {
+            await extract(archivePath, { dir: tmpDir });
+        }
         // Basic validation: ensure directory has something
         const entries = await fs.promises.readdir(tmpDir);
         if (!entries || entries.length === 0)
@@ -213,7 +227,7 @@ async function safeExtract(zipPath, destDir) {
         }
         catch { /* ignore */ }
         try {
-            await fs.promises.rm(zipPath, { force: true });
+            await fs.promises.rm(archivePath, { force: true });
         }
         catch { /* ignore */ }
     }
@@ -269,13 +283,13 @@ async function fetchLatestSDKs(context, opts) {
     const pohlangAsset = pickAsset(pohlangRel, assetPattern);
     if (!pohlangAsset)
         throw new Error('Could not find suitable PohLang asset to download.');
-    const pohZip = path.join(os.tmpdir(), `pohlang-${Date.now()}.zip`);
+    const pohArchive = path.join(os.tmpdir(), `pohlang-${Date.now()}${archiveSuffix(pohlangAsset.name)}`);
     output.appendLine(`Downloading PohLang: ${pohlangRel.tag_name} / ${pohlangAsset.name}`);
-    await downloadFile(pohlangAsset.url, pohZip);
+    await downloadFile(pohlangAsset.url, pohArchive);
     // Extract PohLang into bin/pohlang-dist
     const pohDest = path.join(binDir, 'pohlang-dist');
     await fs.promises.rm(pohDest, { recursive: true, force: true });
-    await safeExtract(pohZip, pohDest);
+    await safeExtract(pohArchive, pohDest);
     // Find binary and link/copy to bin/pohlang(.exe)
     const binNames = process.platform === 'win32' ? ['pohlang.exe'] : ['pohlang', 'pohlang.sh'];
     const foundPoh = findBinary(pohDest, binNames);
@@ -293,13 +307,13 @@ async function fetchLatestSDKs(context, opts) {
     const plhubAsset = pickAsset(plhubRel, assetPattern);
     if (!plhubAsset)
         throw new Error('Could not find suitable PL-Hub asset to download.');
-    const plZip = path.join(os.tmpdir(), `plhub-${Date.now()}.zip`);
+    const plArchive = path.join(os.tmpdir(), `plhub-${Date.now()}${archiveSuffix(plhubAsset.name)}`);
     output.appendLine(`Downloading PL-Hub: ${plhubRel.tag_name} / ${plhubAsset.name}`);
-    await downloadFile(plhubAsset.url, plZip);
+    await downloadFile(plhubAsset.url, plArchive);
     // Extract PLHub into bin/plhub-sdk
     const plDest = path.join(binDir, 'plhub-sdk');
     await fs.promises.rm(plDest, { recursive: true, force: true });
-    await safeExtract(plZip, plDest);
+    await safeExtract(plArchive, plDest);
     const versions = {
         pohlang: { tag: pohlangRel.tag_name, version: pohlangRel.name || pohlangRel.tag_name, asset: pohlangAsset.name },
         plhub: { tag: plhubRel.tag_name, version: plhubRel.name || plhubRel.tag_name, asset: plhubAsset.name },

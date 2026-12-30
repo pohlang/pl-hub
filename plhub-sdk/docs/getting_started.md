@@ -24,7 +24,7 @@ pip install pohlang
 
 ### Install PLHub
 ```bash
-git clone https://github.com/AlhaqGH/PLHub
+git clone https://github.com/pohlang/pl-hub
 cd PLHub
 pip install -e .
 ```
@@ -166,7 +166,7 @@ plhub list examples
 
 - **Documentation**: Browse the `docs/` directory
 - **Examples**: Check `Examples/` for sample programs
-- **Issues**: Report problems on [GitHub Issues](https://github.com/AlhaqGH/PLHub/issues)
-- **Community**: Join discussions on [GitHub Discussions](https://github.com/AlhaqGH/PLHub/discussions)
+- **Issues**: Report problems on [GitHub Issues](https://github.com/pohlang/pl-hub/issues)
+- **Community**: Join discussions on [GitHub Discussions](https://github.com/pohlang/pl-hub/discussions)
 
 Happy coding with PohLang and PLHub! 🚀
